@@ -5,7 +5,7 @@ const productSchema = new Schema(
         productName: String,
         price: String,
         img: String,
-        adminEmail: String
+        pmEmail: String,
 
 
     },

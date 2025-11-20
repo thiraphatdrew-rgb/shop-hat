@@ -3,10 +3,12 @@ import React from 'react'
 import Container from '../components/Container'
 import Link from 'next/link'
 import { useState } from 'react'
-import { signIn } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
+import { signIn, useSession } from 'next-auth/react'
+import { redirect, useRouter } from 'next/navigation'
 import Navbar from '../components/Navbar'
 function LoginPage() {
+
+const{data: session, status} = useSession();
 
 const [email,setEmail] = useState("");
 const [password, setPassword] = useState("");
@@ -38,6 +40,17 @@ const handleSubmit = async (e) => {
     console.log(error)
   }
 }
+
+if (status === "loading") {
+    return
+  }
+
+  if (status === "authenticated") {
+    return 
+  }
+
+if(session?.user?.role=== 'admin') redirect('/admin')
+
 
   return (
     <Container>

@@ -6,7 +6,6 @@ export async function POST(req) {
 try{
 
     const {name, email, password} = await req.json();
-    //ขั้นตอนการเพิ่มข้อมูลไปยังฐานข้อมูล
     const hashedPassword = await bcrypt.hash(password, 10)
 
     await connectMongoDB();

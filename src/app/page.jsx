@@ -41,11 +41,11 @@ const [productData, setProductData] = useState([]);
   return (
     <Container>
       <Navbar  />
-       <div className="grid grid-cols-4 m-8 gap-x-8 gap-y-3  ">
+       <div className="grid grid-cols-5 m-15 gap-15 rounded-md">
             {productData && productData.length > 0 ? (
               productData.map(val => (
       
-               <div key={val._id} className="flex flex-col  justify-center">
+               <div key={val._id} className="flex flex-col  justify-center transition ease-in-out hover:scale-[1.1] cursor-pointer">
                            <div className="relative h-40">
                              <Image
                                src={val.img}
@@ -55,7 +55,7 @@ const [productData, setProductData] = useState([]);
                            </div>
                            <div>
                              <p className="font-semibold">{val.productName}</p>
-                             <p className="text-red-500">{val.price}</p>
+                             <p className="">฿{val.price}</p>
                            </div>
                          </div>
                      

@@ -40,7 +40,7 @@ function Navbar() {
     <ul className="flex gap-3">
             <li>
               <a
-                onClick={() => signOut()}
+                onClick={() => signOut({callbackUrl: '/'})}
                 className="cursor-pointer text-xl bg-red-500 text-white border py-2 px-3 rounded-md my-2"
                 >
                     ออกจากระบบ

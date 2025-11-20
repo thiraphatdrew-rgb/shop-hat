@@ -39,13 +39,8 @@ function Navbar() {
       </div>
     <ul className="flex gap-3">
             <li>
-              <Link href="/pofile" className="text-xl">
-                โปรไฟล์
-              </Link>
-            </li>
-            <li>
               <a
-                onClick={() => signOut()}
+                onClick={() => signOut({callbackUrl: '/'})}
                 className="cursor-pointer text-xl bg-red-500 text-white border py-2 px-3 rounded-md my-2"
               >
                 ออกจากระบบ
